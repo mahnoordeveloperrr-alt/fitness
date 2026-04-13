@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FITWITHAURA | Elite Body Transformation Coaching</title>
+    <!-- Google Fonts & Bootstrap -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #E31C25;
+            --primary-dark: #B01018;
+            --black: #010101;
+            --gray-900: #121212;
+            --gray-800: #1E1E1E;
+            --gray-700: #2A2A2A;
+            --gray-600: #6C6C6C;
+            --white: #FFFFFF;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .display-font {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+        .section-padding {
+            padding: 110px 0;
+        }
+        /* Navbar Premium */
+        .navbar {
+            background: rgba(1, 1, 1, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(227, 28, 37, 0.3);
+        }
+        .navbar-brand {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link {
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .btn-outline-accent {
+            border: 2px solid var(--primary);
+            background: transparent;
+            border-radius: 40px;
+            padding: 8px 26px;
+            font-weight: 700;
+            transition: var(--transition);
+            color: white;
+        }
+        .btn-outline-accent:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-primary-red {
+            background: var(--primary);
+            border: none;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px -5px rgba(227,28,37,0.4);
+            color: white;
+        }
+        .btn-primary-red:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -8px rgba(227,28,37,0.6);
+            color: white;
+        }
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(115deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 100%), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&auto=format') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .hero-badge {
+            background: rgba(227,28,37,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            border: 1px solid rgba(227,28,37,0.5);
+            margin-bottom: 1.2rem;
+        }
+        /* Cards */
+        .feature-card, .process-card, .fail-card, .about-card, .pricing-card, .testimonial-card {
+            background: var(--gray-900);
+            border-radius: 28px;
+            padding: 38px 28px;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 100%;
+        }
+        .feature-card:hover, .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -15px rgba(227,28,37,0.2);
+        }
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(227,28,37,0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        /* Before/After Slider */
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: 28px;
+            overflow: hidden;
+            cursor: ew-resize;
+            box-shadow: 0 20px 35px -10px black;
+        }
+        .ba-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 30%;
+        }
+        .ba-before {
+            background-image: url('/images/ChatGPT\ Image\ Jul\ 4\,\ 2025\,\ 03_59_53\ AM.png');
+            width: 50%;
+            z-index: 2;
+        }
+        .ba-after {
+            background-image: url('/images/ChatGPT\ Image\ Jul\ 4\,\ 2025\,\ 04_04_46\ AM.png');
+            width: 100%;
+            z-index: 1;
+        }
+        .ba-slider-control {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            z-index: 5;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+        }
+        .ba-slider-control::after {
+            content: '\f337';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            background: var(--primary);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translate(-50%, -50%);
+            font-size: 1.3rem;
+            color: white;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.5);
+        }
+        /* Transformation Gallery (2 new pictures) */
+        .transform-card {
+            background: var(--gray-900);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(227,28,37,0.2);
+        }
+        .transform-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .transform-card:hover img {
+            transform: scale(1.02);
+        }
+        .transform-label {
+            padding: 1rem;
+            text-align: center;
+            background: var(--gray-800);
+            font-weight: 700;
+        }
+        /* Testimonials - fixed carousel arrows placement */
+        .testimonial-carousel-wrapper {
+            position: relative;
+            padding: 0 50px;
+        }
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: auto;
+            background: transparent;
+            opacity: 1;
+            top: 50%;
+            transform: translateY(-50%);
+            bottom: auto;
+        }
+        .carousel-control-prev {
+            left: -20px;
+        }
+        .carousel-control-next {
+            right: -20px;
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: var(--primary);
+            border-radius: 50%;
+            padding: 1rem;
+            background-size: 50%;
+            width: 48px;
+            height: 48px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 768px) {
+            .testimonial-carousel-wrapper {
+                padding: 0 20px;
+            }
+            .carousel-control-prev { left: -15px; }
+            .carousel-control-next { right: -15px; }
+            .carousel-control-prev-icon, .carousel-control-next-icon {
+                width: 36px;
+                height: 36px;
+                padding: 0.6rem;
+            }
+        }
+        .testimonial-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.3s ease, border-color 0.3s;
+            background: var(--gray-900);
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid rgba(227,28,37,0.2);
+        }
+        .testimonial-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .testimonial-content {
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.2rem;
+        }
+        .stars i {
+            color: #FFB800;
+            margin-right: 2px;
+        }
+        /* Pricing */
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            background: linear-gradient(145deg, #181818, #0c0c0c);
+            transform: scale(1.02);
+        }
+        .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        /* FAQ - darker answer text for better readability */
+        .accordion-item {
+            background: var(--gray-900);
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+            border-radius: 20px !important;
+            overflow: hidden;
+        }
+        .accordion-button {
+            background: var(--gray-900);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .accordion-button:not(.collapsed) {
+            background: var(--primary);
+            color: white;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+        .accordion-body {
+            background: var(--gray-800);
+            color: #e0e0e0;  /* Darker shade for better contrast (was too light) */
+            font-size: 0.95rem;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .section-padding { padding: 70px 0; }
+            .ba-slider { height: 320px; }
+            .pricing-card.popular { transform: scale(1); }
+        }
+        .urgent-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gray-800);
+            border-radius: 50%;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+        }
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        .calculator-container {
+            background: var(--gray-900);
+            border-radius: 32px;
+            padding: 45px;
+            border: 1px solid rgba(227,28,37,0.3);
+        }
+        .form-control, .form-select {
+            background-color: #1E1E1E;
+            border: 1px solid #333;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">FITWITH<span>AURA</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
+                <li class="nav-item"><a class="nav-link" href="#process">PROCESS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#transformations">RESULTS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pricing">PRICING</a></li>
+                <li class="nav-item ms-lg-3"><a class="btn-outline-accent" href="#" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-calendar-alt me-2"></i>FREE SESSION →</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content text-center text-lg-start">
+            <div class="hero-badge"><i class="fas fa-fire-flame-curved me-1"></i> ONLY 5 SPOTS LEFT THIS MONTH — ENROLLMENT CLOSING SOON</div>
+            <h1 class="display-2 fw-black">STOP <span class="text-primary">GUESSING</span>. START <span class="text-primary">TRANSFORMING</span>.</h1>
+            <p class="lead fs-3 mt-3 fw-semibold">Personalized fat loss & muscle gain without starvation, 2-hour workouts, or diet confusion.</p>
+            <p class="fs-5 text-secondary mb-4">12-week guaranteed body recomposition or we coach you free until you succeed.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                <button class="btn-primary-red" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-arrow-right me-2"></i>APPLY FOR FREE STRATEGY CALL →</button>
+                <a href="#process" class="btn-outline-accent"><i class="fas fa-play-circle me-2"></i>SEE HOW IT WORKS</a>
+            </div>
+            <div class="mt-4 d-flex gap-4 justify-content-center justify-content-lg-start">
+                <div><i class="fas fa-check-circle text-primary"></i> <span class="small">Trusted by 180+ elite clients</span></div>
+                <div><i class="fas fa-star text-primary"></i> <span class="small">4.98/5 Google rating</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES: Benefits-focused -->
+<section id="features" class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-bold text-uppercase tracking-wide"><i class="fas fa-crown me-1"></i> ELITE ADVANTAGE</span>
+            <h2 class="display-4 fw-bold mt-2">WHAT YOU GET (OUTCOME, NOT GIMMICKS)</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 animate-on-scroll"><div class="feature-card"><div class="feature-icon"><i class="fas fa-utensils"></i></div><h3>EAT MORE, WEIGH LESS</h3><p class="text-secondary">Custom macros that let you enjoy real food — no bland meals, no calorie torture. Clients lose 8–15kg while eating carbs & fats.</p></div></div>
+            <div class="col-md-4 animate-on-scroll"><div class="feature-card"><div class="feature-icon"><i class="fas fa-dumbbell"></i></div><h3>TRAIN SMARTER, NOT LONGER</h3><p class="text-secondary">45-min workouts designed for your schedule & equipment. Progressive overload without burnout. Muscle definition in weeks, not months.</p></div></div>
+            <div class="col-md-4 animate-on-scroll"><div class="feature-card"><div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div><h3>ACCOUNTABILITY THAT HITS</h3><p class="text-secondary">Weekly live coaching calls, 24/7 chat access, and a coach who won't let you quit. We adjust your plan in real time — no plateaus.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY MOST PEOPLE FAIL (PAIN POINTS) -->
+<section class="section-padding" style="background: var(--gray-900);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">WHY 90% OF PEOPLE <span class="text-primary">NEVER REACH THEIR GOAL</span></h2>
+            <p class="text-secondary">(And how we destroy every single excuse)</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 animate-on-scroll"><div class="fail-card p-4 bg-black rounded-4 h-100"><i class="fas fa-chart-line fa-2x text-primary mb-3"></i><h4>No Structure</h4><p>Random workouts & yo-yo diets kill progress. We give you a day-by-day blueprint that removes all guesswork.</p></div></div>
+            <div class="col-md-4 animate-on-scroll"><div class="fail-card p-4 bg-black rounded-4 h-100"><i class="fas fa-ban fa-2x text-primary mb-3"></i><h4>Inconsistent Habits</h4><p>Motivation fades in 2 weeks. Our behavioral coaching & weekly check-ins build discipline that sticks.</p></div></div>
+            <div class="col-md-4 animate-on-scroll"><div class="fail-card p-4 bg-black rounded-4 h-100"><i class="fas fa-users-slash fa-2x text-primary mb-3"></i><h4>Zero Real Accountability</h4><p>Generic apps don't care. You get a dedicated coach who reviews your lifts, meals, and mindset every week.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT THE COACH (AUTHORITY) -->
+<section id="about" class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 animate-on-scroll"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&h=700&fit=crop" class="img-fluid rounded-4 shadow-lg" alt="Coach Aura"></div>
+            <div class="col-lg-7 animate-on-scroll"><div class="about-card bg-gray-900 p-4 rounded-4"><span class="urgent-badge mb-3"><i class="fas fa-certificate me-1"></i> CERTIFIED COACH & FORMER ATHLETE</span><h2 class="display-5 fw-bold">YOUR BODY IS NOT A TEMPLATE. <span class="text-primary">NEITHER IS MY COACHING.</span></h2><p class="fs-5 mt-3">I’m Aura — I’ve helped 180+ busy professionals drop fat, build muscle, and finally feel confident in their own skin. No 6am workouts? No problem. Hate counting calories? We’ll fix that.</p><p class="text-secondary">After working with 1,000+ clients, I’ve cracked the code: personalized systems beat generic plans every time. You get the same elite framework that transformed my own body after 2 pregnancies.</p><div class="mt-4"><i class="fas fa-certificate text-primary me-2"></i> Precision Nutrition Certified · <i class="fas fa-dumbbell ms-3 me-2"></i> NASM CPT</div><button class="btn-primary-red mt-4" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-bolt me-2"></i>WORK WITH AURA →</button></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- STEP-BY-STEP PROCESS -->
+<section id="process" class="section-padding" style="background: var(--gray-900);">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="display-4 fw-bold">YOUR 4-STEP <span class="text-primary">TRANSFORMATION ENGINE</span></h2><p>No confusion. No overwhelm. Just execution.</p></div>
+        <div class="row g-4">
+            <div class="col-md-3 animate-on-scroll"><div class="process-card text-center"><div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 55px; height: 55px; font-size: 1.8rem; font-weight: 800;">1</div><h3 class="mt-3">DEEP DIVE</h3><p class="text-secondary">60-min assessment: goals, lifestyle, injuries, food preferences. We map everything.</p></div></div>
+            <div class="col-md-3 animate-on-scroll"><div class="process-card text-center"><div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 55px; height: 55px; font-size: 1.8rem; font-weight: 800;">2</div><h3 class="mt-3">CUSTOM BLUEPRINT</h3><p class="text-secondary">You receive a tailored workout & meal blueprint — updated every 2 weeks based on your progress.</p></div></div>
+            <div class="col-md-3 animate-on-scroll"><div class="process-card text-center"><div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 55px; height: 55px; font-size: 1.8rem; font-weight: 800;">3</div><h3 class="mt-3">LIVE COACHING</h3><p class="text-secondary">Weekly video calls + in-app chat. We adjust macros, fix form, and destroy excuses together.</p></div></div>
+            <div class="col-md-3 animate-on-scroll"><div class="process-card text-center"><div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 55px; height: 55px; font-size: 1.8rem; font-weight: 800;">4</div><h3 class="mt-3">TRANSFORM & SUSTAIN</h3><p class="text-secondary">By week 12 you’ll have new habits, visible muscle, and the tools to stay lean forever.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- BEFORE/AFTER + 2 ADDITIONAL PICTURES (REAL BODIES) -->
+<section id="transformations" class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold">REAL BODIES. <span class="text-primary">UNREAL RESULTS.</span></h2>
+            <p class="text-secondary">Real transformations from real clients — no filters, no fake promises</p>
+        </div>
+        <!-- Main before/after slider -->
+        <div class="ba-container animate-on-scroll mb-5">
+            <div class="ba-slider" id="baSlider">
+                <div class="ba-image ba-before" id="beforeImg"></div>
+                <div class="ba-image ba-after"></div>
+                <div class="ba-slider-control" id="baControl"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-4 px-3">
+                <div><strong class="text-primary">BEFORE:</strong> Low energy, 28% body fat</div>
+                <div><strong class="text-primary">AFTER (12 WEEKS):</strong> 18% body fat, +4kg muscle</div>
+            </div>
+        </div>
+
+        <!-- Two additional transformation images -->
+        <div class="row g-4 mt-3">
+            <div class="col-md-6 animate-on-scroll">
+                <div class="transform-card">
+                    <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=800&h=600&fit=crop" alt="Transformation 1">
+                    <div class="transform-label"><span class="text-primary">← 10kg LOST</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="text-primary">8 WEEKS →</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 animate-on-scroll">
+                <div class="transform-card">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&h=700&fit=crop" alt="Transformation 2">
+                    <div class="transform-label"><span class="text-primary">← 12kg LOST</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="text-primary">12 WEEKS →</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS - Fixed arrow placement -->
+<section class="section-padding" style="background: var(--gray-900);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold">TRUSTED BY <span class="text-primary">180+ TRANSFORMATIONS</span></h2>
+            <p class="text-secondary">Real clients, real stories — zero filters</p>
+        </div>
+        <div class="testimonial-carousel-wrapper">
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="testimonial-card">
+                            <div class="stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="testimonial-content">“After 3 years of hitting a wall, Aura’s system finally made my body respond. I dropped 14kg, got my confidence back, and my husband won’t stop staring. This isn’t just coaching — it’s a mental shift.”</div>
+                            <div class="testimonial-author"><div class="fw-bold">— MICHELLE R.</div><div class="text-secondary small">Lost 14kg, 12 weeks · “Now I fit into my wedding dress again.”</div></div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="testimonial-content">“I thought I needed 2 hours in the gym daily. Aura showed me 45-min workouts + precision nutrition. Gained 7kg of lean mass and finally see abs at 39. Worth every single dollar.”</div>
+                            <div class="testimonial-author"><div class="fw-bold">— JAMES K.</div><div class="text-secondary small">Muscle gain, 16 weeks · “From dad bod to beast mode.”</div></div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="testimonial-content">“The weekly calls changed everything. I used to quit after 3 weeks — but Aura adjusted my plan every time I struggled. 10kg down, energy through the roof, and I actually enjoy cooking now.”</div>
+                            <div class="testimonial-author"><div class="fw-bold">— PRIYA S.</div><div class="text-secondary small">Lost 10kg, 8 weeks · “Finally free from binge eating cycles.”</div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING (VALUE-JUSTIFIED) -->
+<section id="pricing" class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="display-4 fw-bold">INVEST IN THE BODY THAT <span class="text-primary">CARRIES YOU FOR DECADES</span></h2><p>Less than a daily coffee — but life-changing results.</p></div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 animate-on-scroll"><div class="pricing-card"><h3>FOUNDATION</h3><div class="price">$49<span class="fs-6">/month</span></div><ul class="list-unstyled"><li><i class="fas fa-check-circle text-primary me-2"></i> Custom workout plan</li><li><i class="fas fa-check-circle text-primary me-2"></i> Nutrition blueprint</li><li><i class="fas fa-check-circle text-primary me-2"></i> Email support</li><li><i class="fas fa-check-circle text-primary me-2"></i> Monthly check-in</li></ul><button class="btn-outline-accent w-100" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-rocket me-2"></i>Start Foundation</button><div class="small text-secondary mt-3">Perfect for self-starters</div></div></div>
+            <div class="col-lg-4 animate-on-scroll"><div class="pricing-card popular"><div class="urgent-badge position-absolute top-0 start-50 translate-middle"><i class="fas fa-fire"></i> BEST VALUE</div><h3>PRO TRANSFORMATION</h3><div class="price">$99<span class="fs-6">/month</span></div><ul class="list-unstyled"><li><i class="fas fa-check-circle text-primary me-2"></i> Personalized meal plan (updated biweekly)</li><li><i class="fas fa-check-circle text-primary me-2"></i> Weekly 1-on-1 coaching calls</li><li><i class="fas fa-check-circle text-primary me-2"></i> 24/7 WhatsApp priority support</li><li><i class="fas fa-check-circle text-primary me-2"></i> Exercise video library + form review</li><li><i class="fas fa-check-circle text-primary me-2"></i> Accountability tracker</li></ul><button class="btn-primary-red w-100" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-crown me-2"></i>Join PRO →</button><div class="small text-secondary mt-3">90% of clients choose PRO</div></div></div>
+            <div class="col-lg-4 animate-on-scroll"><div class="pricing-card"><h3>ELITE 1:1</h3><div class="price">$199<span class="fs-6">/month</span></div><ul class="list-unstyled"><li><i class="fas fa-check-circle text-primary me-2"></i> Fully custom coaching</li><li><i class="fas fa-check-circle text-primary me-2"></i> 3x weekly video calls</li><li><i class="fas fa-check-circle text-primary me-2"></i> Supplement & lifestyle guidance</li><li><i class="fas fa-check-circle text-primary me-2"></i> Unlimited plan adjustments</li><li><i class="fas fa-check-circle text-primary me-2"></i> VIP direct line</li></ul><button class="btn-outline-accent w-100" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-gem me-2"></i>Go Elite</button></div></div>
+        </div>
+        <p class="text-center text-secondary mt-5"><i class="fas fa-shield-alt text-primary"></i> No long-term contracts — cancel anytime. 14-day satisfaction guarantee.</p>
+    </div>
+</section>
+
+<!-- FAQ (objection killer) - darker answer text -->
+<section class="section-padding" style="background: var(--gray-900);">
+    <div class="container">
+        <div class="text-center mb-5"><h2 class="display-4 fw-bold">YOUR QUESTIONS. <span class="text-primary">ANSWERED.</span></h2></div>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"><i class="fas fa-question-circle me-3"></i> “I’ve tried everything — why will this work?”</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Because generic plans ignore YOUR body type, schedule, and psychology. We adjust weekly based on your feedback. It’s like having a full-time coach in your pocket.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"><i class="fas fa-clock me-3"></i> “I don’t have time for long workouts.”</button></h2><div id="faq2" class="accordion-collapse collapse"><div class="accordion-body">Our average client trains 45 minutes, 4x per week. Efficiency over volume. You’ll get more results than 2-hour gym sessions because we focus on intensity & progressive overload.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"><i class="fas fa-dumbbell me-3"></i> “Do I need expensive equipment?”</button></h2><div id="faq3" class="accordion-collapse collapse"><div class="accordion-body">No. We design plans for home dumbbells, bands, or bodyweight. 60% of our clients never step foot in a commercial gym.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4"><i class="fas fa-heart-broken me-3"></i> “What if I fail or fall off track?”</button></h2><div id="faq4" class="accordion-collapse collapse"><div class="accordion-body">That’s why you have a coach. We anticipate slip-ups and adjust your plan on the fly. You’ll never feel judged — only supported.</div></div></div>
+        </div>
+        <div class="text-center mt-5"><button class="btn-primary-red" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-comment-dots me-2"></i>STILL ON THE FENCE? LET’S TALK →</button></div>
+    </div>
+</section>
+
+<!-- CALORIE CALCULATOR -->
+<section class="section-padding">
+    <div class="container">
+        <div class="calculator-container bg-gray-900 rounded-4 p-4 p-md-5 animate-on-scroll">
+            <div class="text-center"><h3 class="fw-bold"><i class="fas fa-fire text-primary me-2"></i> YOUR FREE METABOLIC BLUEPRINT</h3><p>Get your exact calorie target for fat loss or muscle gain</p></div>
+            <form id="calorieForm">
+                <div class="row g-3"><div class="col-md-6"><input type="number" id="age" class="form-control" placeholder="Age" required></div><div class="col-md-6"><select id="gender" class="form-select"><option value="male">Male</option><option value="female">Female</option></select></div><div class="col-md-6"><input type="number" id="height" class="form-control" placeholder="Height (cm)" required></div><div class="col-md-6"><input type="number" id="weight" class="form-control" placeholder="Weight (kg)" required></div><div class="col-md-6"><select id="activity" class="form-select"><option value="1.2">Sedentary</option><option value="1.375">Lightly active</option><option value="1.55">Moderately active</option><option value="1.725">Very active</option></select></div><div class="col-md-6"><select id="goal" class="form-select"><option value="lose">Lose Weight</option><option value="maintain">Maintain</option><option value="gain">Gain Muscle</option></select></div></div>
+                <button type="submit" class="btn-primary-red w-100 mt-4"><i class="fas fa-calculator me-2"></i>CALCULATE MY NUMBERS →</button>
+            </form>
+            <div id="calculatorResult" class="mt-4 p-4 bg-black rounded-4" style="display: none;"><h4 class="text-primary"><i class="fas fa-chart-line me-2"></i>YOUR DAILY TARGETS</h4><div>Maintenance: <strong id="maintenanceCalories">0</strong> kcal</div><div>Fat Loss: <strong id="weightLossCalories">0</strong> kcal</div><div>Muscle Gain: <strong id="weightGainCalories">0</strong> kcal</div><button class="btn-outline-accent w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="fas fa-clipboard-list me-2"></i>GET FULL PLAN →</button></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="pt-5 pb-4 bg-black">
+    <div class="container"><div class="row"><div class="col-md-4 mb-4"><a class="navbar-brand fs-2" href="#">FITWITH<span class="text-primary">AURA</span></a><p class="text-secondary">Elite online coaching that delivers real results — no fluff, no excuses.</p><div class="d-flex gap-3"><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon"><i class="fab fa-youtube"></i></a><a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a></div></div><div class="col-md-2"><h5>EXPLORE</h5><ul class="list-unstyled"><li><a href="#home" class="text-secondary text-decoration-none">Home</a></li><li><a href="#about" class="text-secondary text-decoration-none">Coach</a></li><li><a href="#pricing" class="text-secondary text-decoration-none">Pricing</a></li></ul></div><div class="col-md-3"><h5>CONTACT</h5><p class="text-secondary"><i class="fas fa-envelope me-2"></i> aura@fitwithaura.com<br><i class="fas fa-phone me-2"></i> +1 (888) 780-1234</p></div><div class="col-md-3"><h5>LEGAL</h5><p class="text-secondary">Privacy · Terms</p></div></div><hr class="bg-secondary"><div class="text-center text-secondary small">© 2025 FITWITHAURA — Elite Transformation Coaching</div></div>
+</footer>
+
+<!-- Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content bg-dark text-white"><div class="modal-header border-secondary"><h5 class="modal-title"><i class="fas fa-fire text-primary me-2"></i> FREE 20-MIN STRATEGY CALL</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="text" class="form-control mb-3" placeholder="Full name"><input type="email" class="form-control mb-3" placeholder="Email"><select class="form-select mb-3"><option>Fat loss priority</option><option>Muscle gain priority</option><option>Recomposition</option></select><button class="btn-primary-red w-100" data-bs-dismiss="modal"><i class="fas fa-calendar-check me-2"></i>Claim My Spot</button><p class="small text-secondary mt-3"><i class="fas fa-lock me-1"></i> Limited spots — only 5 per month.</p></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Before/After slider logic
+    const sliderDiv = document.getElementById('baSlider');
+    const beforeDiv = document.querySelector('.ba-before');
+    const controlBtn = document.getElementById('baControl');
+    let dragActive = false;
+    function updateSlider(e) {
+        if (!dragActive) return;
+        let rect = sliderDiv.getBoundingClientRect();
+        let x = (e.clientX || (e.touches ? e.touches[0].clientX : 0)) - rect.left;
+        let perc = Math.min(Math.max(x / rect.width, 0), 1) * 100;
+        beforeDiv.style.width = perc + '%';
+        controlBtn.style.left = perc + '%';
+    }
+    controlBtn.addEventListener('mousedown', () => dragActive = true);
+    document.addEventListener('mouseup', () => dragActive = false);
+    document.addEventListener('mousemove', updateSlider);
+    controlBtn.addEventListener('touchstart', () => dragActive = true);
+    document.addEventListener('touchend', () => dragActive = false);
+    document.addEventListener('touchmove', updateSlider);
+    beforeDiv.style.width = '50%'; controlBtn.style.left = '50%';
+
+    // Calorie calculator
+    document.getElementById('calorieForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let age = +document.getElementById('age').value, gender = document.getElementById('gender').value, height = +document.getElementById('height').value, weight = +document.getElementById('weight').value, activity = +document.getElementById('activity').value;
+        if (!age || !height || !weight) return;
+        let bmr = gender === 'male' ? 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age) : 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+        let tdee = bmr * activity;
+        document.getElementById('maintenanceCalories').innerText = Math.round(tdee);
+        document.getElementById('weightLossCalories').innerText = Math.round(tdee - 450);
+        document.getElementById('weightGainCalories').innerText = Math.round(tdee + 450);
+        document.getElementById('calculatorResult').style.display = 'block';
+    });
+
+    // Scroll animations
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    const observerAnim = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('animated'); }); }, { threshold: 0.15 });
+    animatedElements.forEach(el => observerAnim.observe(el));
+</script>
+</body>
+</html>
